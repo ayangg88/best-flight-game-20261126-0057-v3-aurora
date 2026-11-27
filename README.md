@@ -1,57 +1,55 @@
+# Aurora Night Rescue
+
 [![make.fun](https://make.fun/badge/best-flight-game-20261126-0057.svg)](https://make.fun/c/best-flight-game-20261126-0057)
 [![reward](https://make.fun/badge/best-flight-game-20261126-0057/ayangg88/best-flight-game-20261126-0057-v3-aurora/reward.svg)](https://make.fun/c/best-flight-game-20261126-0057)
 
-# Aurora Night Rescue
+A night flight over the high Arctic in a little STOL bush plane. The sun never
+comes up this far north in winter, so you fly by searchlight and starlight:
+green aurora borealis ripples across the sky, ice floes drift on the dark
+water, and a small fishing village glows on the shore. Your runways are frozen
+lakes, marked out with flares, and the wind off the ice never sits still.
 
-A STOL bush plane with a searchlight over snow and sea ice at night. Fly three
-missions under a bright aurora borealis: rescue stranded researchers, tour
-glowing rings, and land on a flare-lit frozen-lake runway in a crosswind.
-
-Made for the make.fun **best flight game** bounty. Play it free in a desktop
-browser — no install, no network, no account. Referral code: `ye9vf8mj`.
+Referral code: `ye9vf8mj`
 
 ## How to play
 
-Open `game/index.html` (or run `node serve.ts` and visit http://localhost:8080).
+No install and no network needed. Either open `game/index.html` straight in a
+browser, or serve the folder locally:
 
-| Key | Action |
+```sh
+node serve.ts
+```
+
+then visit <http://localhost:8080>.
+
+## Controls
+
+| Key | Does what |
 | --- | --- |
 | W / S | Throttle up / down |
-| ↑ / ↓ | Pitch up / down |
-| ← / → | Bank left / right |
+| Arrow Up / Down | Pitch |
+| Arrow Left / Right | Bank |
 | A / D | Rudder |
 | Space | Brake |
-| V | Chase / cockpit view |
+| V | Swap chase and cockpit views |
 | L | Searchlight on / off |
 | P | Pause |
 | M | Mute |
-| R | Restart |
-| 1 / 2 / 3 | Choose mission |
-| Enter | Start |
+| R | Restart the flight |
 
 ## Missions
 
-1. **Aurora Rescue** — drop supplies to 3 stranded researcher camps. Slow pass
-   below 80 kt, under 150 m, with the searchlight on. Watch the fuel gauge.
-2. **Northern Lights Tour** — fly all 8 glowing rings under the aurora, in order.
-3. **Ice Runway Landing** — land gently on the flare-lit North Ice Runway in a
-   crosswind. Touch down under 70 kt, on the strip.
+1. **Aurora Rescue** — Three researcher camps are stranded out on the ice.
+   Drop supplies to each one with a slow pass: under 80 knots, below 150
+   metres, searchlight on, or the drop will not count.
+2. **Northern Lights Tour** — Thread the plane through 8 glowing rings hung
+   in the sky beneath the aurora.
+3. **Ice Runway Landing** — Bring the plane down on the flare-lit frozen
+   lake strip while a crosswind pushes you sideways.
 
-Fuel burns with throttle; refuel by stopping on either runway. Wind gusts push
-the plane around — mind the crosswind on final. Stall below 45 kt and you sink;
-come down too hard and you crash. Best completion times are saved locally.
+## Under the hood
 
-## What is inside
-
-- `game/src/config.js` — world layout, runways, camps, rings, wind, terrain maths
-- `game/src/flight.js` — the pure flight model (throttle, pitch/bank, rudder, brake, stall)
-- `game/src/world.js` — arctic night world: terrain, aurora shaders, village, floes, runways, rings, snow
-- `game/src/plane.js` — the STOL bush plane: high wing, skis, propeller, searchlight
-- `game/src/hud.js` — glass HUD and the six glowing cockpit dials
-- `game/src/audio.js` — procedural WebAudio: engine drone, wind, chimes
-- `game/src/input.js` — keyboard input
-- `game/src/shots.js` — the four deterministic screenshot poses (`?shot=takeoff|cruise|village|cockpit`)
-- `game/src/main.js` — game loop, cameras, missions, crash/landing, pause and title screens
-- `game/vendor/three.module.min.js` — Three.js r160 (vendored library)
-
-Screenshots in `screenshots/` are real renders of this game's own code.
+Built on Three.js r160, vendored under `game/vendor/` so the game runs fully
+offline. Engine hum, wind and radio chatter are procedural WebAudio, made up
+on the fly rather than sampled. A glass HUD keeps altitude, speed and heading
+in view, and the cockpit view carries a lit six-dial panel for night flying.
